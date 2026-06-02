@@ -1,4 +1,4 @@
-shader_type spatial;
+hader_type spatial;
 render_mode unshaded, cull_disabled, depth_test_disabled;
 
 // Creates a slot in the inspector for Viewport Texture

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bmhyv1ird7v70"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_jbd7x"]
+[ext_resource type="PackedScene" uid="uid://c25yxb0vt53vc" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="2_dmbnc"]
+[ext_resource type="Animation" uid="uid://bediglpx0rj7i" path="res://addons/godot-xr-tools/hands/animations/left/Grip 5.res" id="3_thq88"]
+[ext_resource type="Script" uid="uid://dvobm6vcfnqe8" path="res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd" id="4_hltrp"]
+[ext_resource type="PackedScene" uid="uid://ctw7nbntd5pcj" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="5_lw2en"]
+[ext_resource type="Animation" uid="uid://s1vqcxyqcvea" path="res://addons/godot-xr-tools/hands/animations/right/Grip 5.res" id="6_y8ckr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wd2d1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftslj"]
+albedo_color = Color(0.20545089, 0.58642644, 0.6570291, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n65sj"]
+material = SubResource("StandardMaterial3D_ftslj")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="Resource" id="Resource_7ia7k"]
+script = ExtResource("4_hltrp")
+closed_pose = ExtResource("3_thq88")
+metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
+
+[sub_resource type="Resource" id="Resource_y10vs"]
+script = ExtResource("4_hltrp")
+closed_pose = ExtResource("6_y8ckr")
+metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
+
+[node name="PickableObject" unique_id=797152905 instance=ExtResource("1_jbd7x")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("BoxShape3D_wd2d1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=1050105171]
+mesh = SubResource("BoxMesh_n65sj")
+
+[node name="GrabPointHandLeft" parent="." index="2" unique_id=368428793 instance=ExtResource("2_dmbnc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03524872, 0.036401987, -0.06583422)
+hand_pose = SubResource("Resource_7ia7k")
+
+[node name="GrabPointHandRight" parent="." index="3" unique_id=123533396 instance=ExtResource("5_lw2en")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03510139, 0.036717653, -0.07358247)
+hand_pose = SubResource("Resource_y10vs")

@@ -6,8 +6,9 @@ extends XROrigin3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if not get_viewport().use_xr:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#if not get_viewport().use_xr:
+		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	pass
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if get_viewport().use_xr:

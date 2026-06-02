@@ -10,10 +10,15 @@ config_version=5
 
 [application]
 
-config/name="Argus"
+config/name="VR"
 run/main_scene="uid://v0lxf1mtpivd"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://Materials/icon.svg"
+
+[autoload]
+
+XRToolsUserSettings="*uid://bqgb8i74tm0t"
+XRToolsRumbleManager="*uid://by853dk86g1qw"
 
 [display]
 
@@ -21,7 +26,7 @@ window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/godot-xr-tools/plugin.cfg")
 
 [input]
 
